@@ -1,19 +1,45 @@
-# ESP32 HTTP Server Example
+# Smart Transport Monitor (ESP32 + AI)
 
-ESP32 web server example: control 2 LEDs from a web page hosted on the ESP32.
+An IoT prototype for **public transport monitoring** built on **ESP32**, combining real-time sensor data with **AI-powered forecasting**.  
+The system collects data from a gas sensor (air quality) and a potentiometer (simulated passenger count), displays it on an **OLED screen**, and provides a **web dashboard** with AI occupancy prediction.
 
-Use [Wokwi for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=wokwi.wokwi-vscode) to simulate this project.
+---
 
-## Building
+## ✨ Features
+- 📡 **ESP32 Web Server** – real-time monitoring via a browser  
+- 🕒 **RTC Integration** – precise timestamping of data  
+- 🌫 **Gas Sensor (MQ-135)** – air quality and CO₂ estimation  
+- 👥 **Passenger Simulation (Potentiometer)** – variable passenger count (0–50)  
+- 📺 **OLED Display** – local dashboard for transport staff  
+- 🤖 **AI Forecasting** – OpenAI API integration for occupancy analysis  
+- 🌐 **Wi-Fi Connectivity** – ESP32 hosts a state web page with auto-refresh  
 
-This is a [PlatformIO](https://platformio.org) project. To build it, [install PlatformIO](https://docs.platformio.org/en/latest/core/installation/index.html), and then run the following command:
+---
 
-```
-pio run
-```
+## 🛠 Hardware Setup
+- ESP32 DevKit v4  
+- MQ-135 gas sensor  
+- Potentiometer (simulated passenger counter)  
+- DS1307 RTC module  
+- SSD1306 OLED display (I²C)  
 
-## Simulating
+Connections are defined in [`diagram.json`](./diagram.json) and can be simulated in **Wokwi**.
 
-To simulate this project, install [Wokwi for VS Code](https://marketplace.visualstudio.com/items?itemName=wokwi.wokwi-vscode). Open the project directory in Visual Studio Code, press **F1** and select "Wokwi: Start Simulator".
+---
 
-Once the simulation is running, open http://localhost:8180 in your web browser to interact with the simulated HTTP server.
+## 📷 System Overview
+1. Collects **gas and passenger count data**  
+2. Sends it to **ESP32 Web Server**  
+3. Displays locally on **OLED screen**  
+4. Optionally queries **LLM (ChatGPT API)** for AI forecast of transport occupancy  
+
+---
+
+## 🚀 Getting Started
+
+### Build & Flash
+This is a [PlatformIO](https://platformio.org) project.  
+To build and upload to ESP32:
+
+```bash
+pio run --target upload
