@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "author": "Mr Zap",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -4.76, "attrs": {} },
+    { "type": "wokwi-ds1307", "id": "rtc1", "top": -15, "left": 192.1, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 127.94,
+      "left": -201.37,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": 2.7, "left": -185, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -126.1, "left": -29, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "rtc1:SDA", "esp:21", "#8f4814", [ "h0" ] ],
+    [ "rtc1:SCL", "esp:22", "blue", [ "v19", "h-105.6" ] ],
+    [ "rtc1:GND", "esp:GND.2", "black", [ "h0" ] ],
+    [ "oled1:SCL", "esp:12", "green", [ "v0" ] ],
+    [ "oled1:SDA", "esp:14", "green", [ "v0" ] ],
+    [ "oled1:GND", "esp:GND.2", "black", [ "v-163.2", "h259.2", "v19.2" ] ],
+    [ "rtc1:5V", "esp:5V", "red", [ "h-86.4", "v220.4", "h-115.2" ] ],
+    [ "oled1:VCC", "esp:3V3", "red", [ "v-134.4", "h124.95" ] ],
+    [ "gas1:AOUT", "esp:34", "green", [ "h28.8", "v48" ] ],
+    [ "gas1:GND", "esp:GND.1", "black", [ "h0", "v114.4" ] ],
+    [ "gas1:VCC", "esp:3V3", "red", [ "h0" ] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v48", "h-20" ] ],
+    [ "pot1:SIG", "esp:35", "green", [ "v134.4", "h-38.8" ] ],
+    [ "pot1:GND", "esp:GND.1", "black", [ "v38.4", "h-28.8", "v172.8" ] ]
+  ],
+  "dependencies": {}
+}
